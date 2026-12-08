@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$.",
+      "id": "permutations-of-initial-segment",
+      "lean_fragment": "word.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn-condition",
+      "lean_fragment": "∀ i j : ℕ, i + 1 < j → j < word.length →\n    ¬ (word.getD i 0 = word.getD j 0 + 1 ∧\n      word.getD j 0 + 1 < word.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern if it has no subsequence of the same length and relative order as that pattern.",
+      "id": "classical-pattern-avoidance",
+      "lean_fragment": "(pattern.map value).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Egge conjectured that for every integer $n\\ge 2$,",
+      "id": "length-quantifier",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|F_n(321,1243)|",
+      "id": "count-321-1243",
+      "lean_fragment": "(EggeFishburnEq38.avoiders n [[3, 2, 1], [1, 2, 4, 3]]).ncard = n ^ 2 + 4 - 3 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|F_n(321,2134)|",
+      "id": "count-321-2134",
+      "lean_fragment": "(EggeFishburnEq38.avoiders n [[3, 2, 1], [2, 1, 3, 4]]).ncard = n ^ 2 + 4 - 3 * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2126b3d928581f17d4f745f253502329316ecff",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both finite cardinalities and their common quadratic formula for every length from two onward.",
+      "credit": "Eric S. Egge proposed both counts in arXiv:2208.01484v1 (2022), Conjecture 10.17, equation (38). Yujie Du and Philip B. Zhang proved the two equalities in Theorems 2.1 and 2.4 of arXiv:2302.13767v3, published in Discrete Mathematics 347(6), 113952 (2024).",
+      "motivation": "Egge asks for an exact count for two classes of Fishburn permutations that avoid 321 and one additional classical pattern.",
+      "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence of the same length and relative order as that pattern. Let $F_n(321,1243)$ be the set of Fishburn permutations avoiding both $321$ and $1243$, and let $F_n(321,2134)$ be the set of Fishburn permutations avoiding both $321$ and $2134$.\n\nEgge conjectured that for every integer $n\\ge 2$,\n\n$$|F_n(321,1243)|=|F_n(321,2134)|=n^2-3n+4.$$",
+      "title": "Egge’s Conjecture 10.17, Equation (38) on Fishburn permutations avoiding 321"
+    },
+    "zh": {
+      "contribution": "目标给出两类有限置换集合的基数，并断言从长度二起两者均等于同一二次多项式。",
+      "credit": "Eric S. Egge 在 2022 年预印本 arXiv:2208.01484v1 的猜想 10.17 式（38）提出两项计数。Yujie Du 与 Philip B. Zhang 后来分别在 arXiv:2302.13767v3 的定理 2.1 和 2.4 证明，期刊出处为 Discrete Mathematics 347(6), 113952（2024）。",
+      "motivation": "Egge 提出两类 Fishburn 置换的精确计数问题。两类均避免 321，各自还避免一个四项经典模式。",
+      "statement": "将 $[n]=\\{1,\\ldots,n\\}$ 的置换写成单行记号 $\\pi_1\\cdots\\pi_n$。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称其为 Fishburn 置换。若置换没有与给定经典模式等长且相对次序相同的子序列，就称它避免该模式。记 $F_n(321,1243)$ 为同时避免 $321$ 和 $1243$ 的 Fishburn 置换集合，记 $F_n(321,2134)$ 为同时避免 $321$ 和 $2134$ 的 Fishburn 置换集合。\n\nEgge 猜想对每个整数 $n\\ge 2$ 都有\n\n$$|F_n(321,1243)|=|F_n(321,2134)|=n^2-3n+4.$$",
+      "title": "Egge 猜想 10.17 式（38）中避免 321 的 Fishburn 置换计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080949-55F3-EggeFishburnConjecture1017Equation38",
+  "review_scope": {
+    "boundary_cases": "The first length is n = 2. The two sets then consist of 12 and 21, in agreement with the formula.",
+    "correspondence": {
+      "conclusion": "Each of F_n(321,1243) and F_n(321,2134) has n² − 3n + 4 elements.",
+      "correspondence": "List permutations represent one-line permutations of [n] uniquely. Rank assignments give classical sublists. Zero-based indexing preserves the three-position Fishburn condition. The set of list permutations is finite. Adding four before subtraction gives the integer polynomial under n ≥ 2.",
+      "definitions": "Permutations on [n], exclusion of the adjacent-position consecutive-value Fishburn pattern, and classical subsequence avoidance.",
+      "hypotheses": "Every integer length n ≥ 2, with the Fishburn and classical avoidance requirements imposed on each counted class.",
+      "reviewer": "site-review-kCsp_NYMnde7UhD-q6akCeW00RE9PxgupS9l-PWyDrc",
+      "scope": "This proposition contains both counts of equation (38) on its full range. Equations (39)–(43) give distinct pattern families. Conjecture 10.11 counts a different Fishburn class and compares it with a classical class.",
+      "source_statement": "Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10 p. 39, Conjecture 10.17 equation (38). Definitions are in §1 pp. 1 and 3."
+    },
+    "dependencies": "Egge §1 for both pattern definitions and §10 for the conjecture. Mathlib supplies list operations and finite-set cardinality. Du and Zhang Theorems 2.1 and 2.4 are the written resolution.",
+    "domains": "Natural length, one-line words over [n], bounded zero-based indices and finite sets of lists.",
+    "nonvacuity": "The two classes contain the identity at every eligible length. Independent enumeration checked both exact counts through length eight.",
+    "preparer": "site-publication-d2126b3d928581f17d4f745f253502329316ecff",
+    "reviewer": "site-review-kCsp_NYMnde7UhD-q6akCeW00RE9PxgupS9l-PWyDrc",
+    "source_sha256": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab",
+    "target_digest": "40dc595b1fb9d0870fd6990f7d5611a5f4f893d663a3b3ab3913fd09a80334b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "arXiv:2208.01484v1, §10, Conjecture 10.17, equation (38), p. 39. Definitions in §1, pp. 1 and 3.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge proposed both formulas in 2022 and reported verification through n = 20. Yujie Du and Philip B. Zhang proved the equality for the 321 and 1243 avoidance class in Theorem 2.1 and for the 321 and 2134 avoidance class in Theorem 2.4, both for all n ≥ 2.\n\nEric S. Egge 于 2022 年提出两项计数公式，并报告已核对至 n = 20。Yujie Du 与 Philip B. Zhang 后来分别在定理 2.1 和 2.4 中证明避免 321 与 1243 的一类、以及避免 321 与 2134 的一类均满足所述公式，覆盖所有 n ≥ 2。",
+    "revision": "d2126b3d928581f17d4f745f253502329316ecff",
+    "sha256": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab"
+  },
+  "source_digest": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab",
+  "sources": {
+    "README.md": {
+      "sha256": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A classical occurrence is a subsequence obtained by assigning increasing\n    values to the ranks 1 through the largest rank of the pattern. -/\ndef EggeFishburnEq38.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ word) ∧\n    (pattern.map value).Sublist word\n\n/-- The Fishburn condition in zero-based positions. The inequalities keep\n    all three positions, including the adjacent pair, inside the word. -/\ndef EggeFishburnEq38.isFishburn (word : List ℕ) : Prop :=\n  ∀ i j : ℕ, i + 1 < j → j < word.length →\n    ¬ (word.getD i 0 = word.getD j 0 + 1 ∧\n      word.getD j 0 + 1 < word.getD (i + 1) 0)\n\n/-- Fishburn permutations of the integers 1 through n avoiding every\n    given classical pattern. -/\ndef EggeFishburnEq38.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ EggeFishburnEq38.isFishburn word ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburnEq38.occurs pattern word}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.17, equation (38).\n    Add 4 before subtracting in the natural-number expression. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (EggeFishburnEq38.avoiders n [[3, 2, 1], [1, 2, 4, 3]]).ncard = n ^ 2 + 4 - 3 * n ∧\n    (EggeFishburnEq38.avoiders n [[3, 2, 1], [2, 1, 3, 4]]).ncard = n ^ 2 + 4 - 3 * n\n",
+    "state": "preparing",
+    "target_digest": "40dc595b1fb9d0870fd6990f7d5611a5f4f893d663a3b3ab3913fd09a80334b5"
+  },
+  "target_id": "proposition"
+}

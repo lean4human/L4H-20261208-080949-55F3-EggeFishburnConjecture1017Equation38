@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 the permutation domain consists of 12 and 21.",
+      "clause": "permutations-of-initial-segment",
+      "conclusion": "The admitted words contain each element of [n] exactly once.",
+      "definitions": "List.range' 1 n contains the natural numbers 1 through n exactly once. List.Perm preserves multiplicity.",
+      "dependencies": "Egge, arXiv:2208.01484v1, §1 pp. 1 and 3. Mathlib List.range' and List.Perm.",
+      "hypotheses": "The source counts one-line permutations of length n.",
+      "nonvacuity": "The increasing list belongs to the domain for each n.",
+      "quantifiers": "Each word of length n is tested for membership in the permutation domain.",
+      "scope_and_credit": "Eric S. Egge defines the domain for the classes in equation (38).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word of length two has no such triple. The default value of getD is never used in an admissible triple.",
+      "clause": "fishburn-condition",
+      "conclusion": "The forbidden equality and strict inequality implement the same bivincular pattern (231, {1}, {1}).",
+      "definitions": "Subtracting one from both source positions gives the zero-based indices. The second position is i + 1.",
+      "dependencies": "Egge §1 p. 1. List.getD for zero-based access.",
+      "hypotheses": "The bound on j implies all three accesses are in range.",
+      "nonvacuity": "Both permutations of length two satisfy the Fishburn condition.",
+      "quantifiers": "All pairs of indices with i + 1 < j < word.length are tested.",
+      "scope_and_credit": "The definition is the condition used by Egge and by Du and Zhang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length of the sublist excludes all three patterns at n = 2.",
+      "clause": "classical-pattern-avoidance",
+      "conclusion": "Mapping the ranks gives a subsequence of the same relative order. Conversely, the increasing list of values from such a subsequence gives the rank assignment.",
+      "definitions": "Each pattern here uses every rank from one to its maximum. Adjacent rank inequalities imply a strictly increasing assignment on that interval.",
+      "dependencies": "Egge §1 p. 3. List.map and List.Sublist.",
+      "hypotheses": "Classical positions are increasing and may be nonconsecutive. A sublist already guarantees that the assigned values occur in the word.",
+      "nonvacuity": "Both length-two words avoid all the listed patterns.",
+      "quantifiers": "An occurrence exists when some rank assignment produces a sublist. Avoidance quantifies over every listed pattern.",
+      "scope_and_credit": "The avoidance patterns in both classes are classical.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths 0 and 1 are outside equation (38). Length 2 is included.",
+      "clause": "length-quantifier",
+      "conclusion": "The pair of cardinality equalities is asserted at every admissible length.",
+      "definitions": "Natural numbers with this bound correspond bijectively to integers at least 2.",
+      "dependencies": "Egge Conjecture 10.17, equation (38), p. 39.",
+      "hypotheses": "The lower bound is inclusive and shared by the two equalities.",
+      "nonvacuity": "At n = 2 the expected cardinality is two and both classes contain 12 and 21.",
+      "quantifiers": "The quantifier ranges over all lengths n satisfying 2 ≤ n.",
+      "scope_and_credit": "The length range is identical to Egge's and to both later theorems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the bound is attained and the formula gives two.",
+      "clause": "count-321-1243",
+      "conclusion": "Set.ncard is the cardinality of this finite set. The natural-number expression agrees with the source polynomial.",
+      "definitions": "The two patterns are [3, 2, 1] and [1, 2, 4, 3]. The set lies in the finite set of permutations of the length-n list.",
+      "dependencies": "Egge equation (38). Du and Zhang, arXiv:2302.13767v3, §2.1, Theorem 2.1.",
+      "hypotheses": "Each member is Fishburn and avoids both patterns.",
+      "nonvacuity": "Independent enumeration at n = 2 through 8 gave 2, 4, 8, 14, 22, 32, 44.",
+      "quantifiers": "For each n ≥ 2 the first conjunct counts the entire avoidance class.",
+      "scope_and_credit": "Egge proposed the equality in 2022. Du and Zhang later proved it for all n ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 both eligible permutations are counted.",
+      "clause": "count-321-2134",
+      "conclusion": "The cardinality is the same polynomial as in the first conjunct.",
+      "definitions": "The two patterns are [3, 2, 1] and [2, 1, 3, 4]. Its cardinality is taken independently of the first class.",
+      "dependencies": "Egge equation (38). Du and Zhang, arXiv:2302.13767v3, §2.2, Theorem 2.4.",
+      "hypotheses": "Each member is Fishburn and avoids both patterns.",
+      "nonvacuity": "Independent enumeration at n = 2 through 8 gave 2, 4, 8, 14, 22, 32, 44.",
+      "quantifiers": "For each n ≥ 2 the second conjunct counts the entire avoidance class.",
+      "scope_and_credit": "Egge proposed the equality in 2022. Du and Zhang later proved it for all n ≥ 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6480c4265490e581644667bfbc49efcd536a3e52a238630b4096e79b3606dc9e",
+  "repository": "lean4human/L4H-20261208-080949-55F3-EggeFishburnConjecture1017Equation38",
+  "reviewer_operation": "site-review-kCsp_NYMnde7UhD-q6akCeW00RE9PxgupS9l-PWyDrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript contains the two counts and exactly the original bound. Each list permutes the integers 1 through n. Its zero-based Fishburn condition and its rank-based sublists agree with the two containment notions in §1. The two pattern lists are separate and include 321 in both cases. Finite avoidance sets have the cardinalities expressed by Set.ncard. Lean independently checked finiteness and the equality of the natural expression with the integer polynomial under the stated bound. The target compiles with the repository's pinned Lean and Mathlib. Egge is credited as proposer, and Du and Zhang as the later authors of the two full written proofs.",
+  "source_digest": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab",
+  "target_id": "proposition"
+}
