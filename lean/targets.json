@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080949-55F3-EggeFishburnConjecture1017Equation38",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence of the same length and relative order as that pattern. Let $F_n(321,1243)$ be the set of Fishburn permutations avoiding both $321$ and $1243$, and let $F_n(321,2134)$ be the set of Fishburn permutations avoiding both $321$ and $2134$.\n\nEgge conjectured that for every integer $n\\ge 2$,\n\n$$|F_n(321,1243)|=|F_n(321,2134)|=n^2-3n+4.$$",
+          "title": "Egge’s Conjecture 10.17, Equation (38) on Fishburn permutations avoiding 321",
+          "value": "The formula gives exact quadratic counts at every length n ≥ 2 and establishes equinumerosity of the two Fishburn avoidance classes."
+        },
+        "zh": {
+          "statement": "将 $[n]=\\{1,\\ldots,n\\}$ 的置换写成单行记号 $\\pi_1\\cdots\\pi_n$。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称其为 Fishburn 置换。若置换没有与给定经典模式等长且相对次序相同的子序列，就称它避免该模式。记 $F_n(321,1243)$ 为同时避免 $321$ 和 $1243$ 的 Fishburn 置换集合，记 $F_n(321,2134)$ 为同时避免 $321$ 和 $2134$ 的 Fishburn 置换集合。\n\nEgge 猜想对每个整数 $n\\ge 2$ 都有\n\n$$|F_n(321,1243)|=|F_n(321,2134)|=n^2-3n+4.$$",
+          "title": "Egge 猜想 10.17 式（38）中避免 321 的 Fishburn 置换计数",
+          "value": "该公式给出每个长度 n ≥ 2 时的精确二次计数，并说明这两类模式避免 Fishburn 置换等势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "arXiv:2208.01484v1, §10, Conjecture 10.17, equation (38), p. 39. Definitions in §1, pp. 1 and 3.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed both formulas in 2022 and reported verification through n = 20. Yujie Du and Philip B. Zhang proved the equality for the 321 and 1243 avoidance class in Theorem 2.1 and for the 321 and 2134 avoidance class in Theorem 2.4, both for all n ≥ 2.\n\nEric S. Egge 于 2022 年提出两项计数公式，并报告已核对至 n = 20。Yujie Du 与 Philip B. Zhang 后来分别在定理 2.1 和 2.4 中证明避免 321 与 1243 的一类、以及避免 321 与 2134 的一类均满足所述公式，覆盖所有 n ≥ 2。",
+        "revision": "d2126b3d928581f17d4f745f253502329316ecff",
+        "sha256": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab"
+      },
+      "state": "preparing",
+      "target_digest": "40dc595b1fb9d0870fd6990f7d5611a5f4f893d663a3b3ab3913fd09a80334b5"
+    }
+  }
 }
