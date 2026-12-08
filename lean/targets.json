@@ -24,6 +24,30 @@
           "value": "该公式给出每个长度 n ≥ 2 时的精确二次计数，并说明这两类模式避免 Fishburn 置换等势。"
         }
       },
+      "review": {
+        "boundary_cases": "The first length is n = 2. The two sets then consist of 12 and 21, in agreement with the formula.",
+        "correspondence": {
+          "conclusion": "Each of F_n(321,1243) and F_n(321,2134) has n² − 3n + 4 elements.",
+          "correspondence": "List permutations represent one-line permutations of [n] uniquely. Rank assignments give classical sublists. Zero-based indexing preserves the three-position Fishburn condition. The set of list permutations is finite. Adding four before subtraction gives the integer polynomial under n ≥ 2.",
+          "definitions": "Permutations on [n], exclusion of the adjacent-position consecutive-value Fishburn pattern, and classical subsequence avoidance.",
+          "hypotheses": "Every integer length n ≥ 2, with the Fishburn and classical avoidance requirements imposed on each counted class.",
+          "reviewer": "site-review-kCsp_NYMnde7UhD-q6akCeW00RE9PxgupS9l-PWyDrc",
+          "scope": "This proposition contains both counts of equation (38) on its full range. Equations (39)–(43) give distinct pattern families. Conjecture 10.11 counts a different Fishburn class and compares it with a classical class.",
+          "source_statement": "Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10 p. 39, Conjecture 10.17 equation (38). Definitions are in §1 pp. 1 and 3."
+        },
+        "dependencies": "Egge §1 for both pattern definitions and §10 for the conjecture. Mathlib supplies list operations and finite-set cardinality. Du and Zhang Theorems 2.1 and 2.4 are the written resolution.",
+        "domains": "Natural length, one-line words over [n], bounded zero-based indices and finite sets of lists.",
+        "evidence": {
+          "audit_sha256": "6751b7fa98bdc423e1fd5fc75afbf4062b09419d9a9c890cb3d6f7cc2061bbbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6480c4265490e581644667bfbc49efcd536a3e52a238630b4096e79b3606dc9e"
+        },
+        "nonvacuity": "The two classes contain the identity at every eligible length. Independent enumeration checked both exact counts through length eight.",
+        "preparer": "site-publication-d2126b3d928581f17d4f745f253502329316ecff",
+        "reviewer": "site-review-kCsp_NYMnde7UhD-q6akCeW00RE9PxgupS9l-PWyDrc",
+        "source_sha256": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab",
+        "target_digest": "40dc595b1fb9d0870fd6990f7d5611a5f4f893d663a3b3ab3913fd09a80334b5"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "d2126b3d928581f17d4f745f253502329316ecff",
         "sha256": "542ecdc37d36aecd5f0f27adc3c19c5d3f1c247aace1c4c7a8b9b029391462ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40dc595b1fb9d0870fd6990f7d5611a5f4f893d663a3b3ab3913fd09a80334b5"
     }
   }
